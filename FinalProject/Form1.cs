@@ -1,12 +1,13 @@
 using System.Configuration;
 using System.Data.SqlTypes;
 using System.Runtime.InteropServices.Marshalling;
-u
+using System.Data.SqlClient;
 
 namespace FinalProject
 {
     public partial class MainForm : Form
-    {
+    {   
+        private string connectionString = @"Server=localhost;Database=BonSucreDB;Trusted_Connection=True;TrusteServerCerificate=True;";
         public MainForm()
         {
             InitializeComponent();
