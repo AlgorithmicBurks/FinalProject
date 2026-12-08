@@ -11,13 +11,20 @@ namespace FinalProject
         {
             InitializeComponent();
         }
-
+        /// <summary>
+        /// This loads customer and dessert data when the form opens.
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void MainForm_Load(object sender, EventArgs e)
         {
             LoadCustomers();
             LoadDesserts();
         }
 
+        /// <summary>
+        /// This will populate the customer combobox from the database
+        /// </summary>
         private void LoadCustomers()
         {
             Database db = new Database();
@@ -27,6 +34,9 @@ namespace FinalProject
             cboCustomers.ValueMember = "CustomerId";
         }
 
+        /// <summary>
+        /// This will populate the dessert combobox from the database
+        /// </summary>
         private void LoadDesserts()
         {
             Database db = new Database();
@@ -37,7 +47,7 @@ namespace FinalProject
         }
 
         /// <summary>
-        /// Opens the customer form as a modal dialog.
+        /// This will add a new review for the selected customer and dessert to the database when the Add Review button is clicked.
         /// </summary>
         /// <param name="sender">The control that raised the event.</param>
         /// <param name="e">The event data associated with the click.</param>
@@ -53,7 +63,7 @@ namespace FinalProject
         }
 
         /// <summary>
-        /// Opens the dessert form as a modal dialog.
+        /// This will open the dessert form when the Add Dessert button is clicked.
         /// </summary>
         /// <param name="sender">The control that raised the event.</param>
         /// <param name="e">The event data associated with the click.</param>
@@ -64,7 +74,7 @@ namespace FinalProject
         }
 
         /// <summary>
-        /// Adds the selected customer and dessert review to the database.
+        /// This will add the selected customer and dessert review to the database.
         /// </summary>
         /// <param name="sender">The object that raised the event.</param>
         /// <param name="e">The event data.</param>
