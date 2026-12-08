@@ -1,13 +1,12 @@
 using System.Configuration;
 using System.Data.SqlTypes;
 using System.Runtime.InteropServices.Marshalling;
-using System.Data.SqlClient;
+using System.Data;
 
 namespace FinalProject
 {
     public partial class MainForm : Form
     {
-        private string connectionString = @"Server=localhost;Database=BonSucreDB;Trusted_Connection=True;TrusteServerCerificate=True;";
         public MainForm()
         {
             InitializeComponent();
@@ -21,12 +20,19 @@ namespace FinalProject
 
         private void LoadCustomers()
         {
-            // Query the Customers table
+            Database db = new Database();
+
+            cboCustomers.DataSource = db.GetCustomers();
+            cboCustomers.DisplayMember = "Name";
+            cboCustomers.ValueMember = "CustomerId";
         }
 
         private void LoadDesserts()
         {
-            // Query the Desserts table
+            Database db = new Database();
+            cboDesserts.DataSource = db.GetDesserts();
+            cboDesserts.DisplayMember = "Name";
+            cboDesserts.ValueMember = "DessertId";
         }
 
         /// <summary>
@@ -36,8 +42,13 @@ namespace FinalProject
         /// <param name="e">The event data associated with the click.</param>
         private void btnAddCustomer_Click(object sender, EventArgs e)
         {
-            Customer_Form form = new Customer_Form();
-            form.ShowDialog();
+           Database db = new Database();
+
+           db.AddReview(
+               Convert.ToInt32(cboCustomers.SelectedValue), 
+               Convert.ToInt32(cboDesserts.SelectedValue), 
+               Convert.ToInt32(txtBxReviewScore.Text));
+            MessageBox.Show("Review added successfully!");
         }
 
         /// <summary>
