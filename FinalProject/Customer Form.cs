@@ -17,21 +17,17 @@ namespace FinalProject
 
         private void btnSaveCustomer_Click(object sender, EventArgs e)
         {
-            string sql = @"INSERT INTO Customers(Name, Email, DateOfBirth) VALUES (@Name, @Email, @DateOfBirth)";
-
-            using (SqlConnection conn = new SqlConnection(connectionString))
+            try
             {
-                SqlCommand cmd = new SqlCommand(sql, conn);
+                Database db = new Database();
 
-                cmd.Parameters.AddWithValue("@Name", txtName.Text);
-                cmd.Parameters.AddWithValue("@Email", txtEmail.Text);
-                cmd.Parameters.AddWithValue("@DateOfBirth", dtpDateOfBirth.Value);
-
-                conn.Open();
-                cmd.ExecuteNonQuery();
+                db.AddCustomer(txtName.Text, txtEmail.Text, DateTime.Parse(dtpDOB.Text));
+                MessageBox.Show("Customer added successfully!");
             }
-
-            MessageBox.Show("Customer added successfully!");
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error occurred while adding customer: " + ex.Message);
+            }
         }
     }
 }

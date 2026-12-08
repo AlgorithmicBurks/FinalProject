@@ -6,7 +6,7 @@ using System.Data.SqlClient;
 namespace FinalProject
 {
     public partial class MainForm : Form
-    {   
+    {
         private string connectionString = @"Server=localhost;Database=BonSucreDB;Trusted_Connection=True;TrusteServerCerificate=True;";
         public MainForm()
         {
@@ -58,22 +58,15 @@ namespace FinalProject
         /// <param name="e">The event data.</param>
         private void btnAddReview_Click_1(object sender, EventArgs e)
         {
+            Database db = new Database();
+
             int customerId = Convert.ToInt32(cboCustomers.SelectedValue);
             int dessertId = Convert.ToInt32(cboDesserts.SelectedValue);
-            int score = Convert.ToInt32(txtScore.Text);
+            int score = Convert.ToInt32(txtBxReviewScore.Text);
 
-            string sql = @"INSERT INTO Reviews (CustomerId, DessertId, Score) VALUES (@CustomerId, @DessertId, @Score)";
-            using (SqlConnection conn = new SqlConnection(ConnectionString))
-            {
-                SqlCommand cmd = new SqlCommand(sql, conn);
-                cmd.Parameters.AddWithValue("@CustomerId", customerId);
-                cmd.Parameters.AddWithValue("@DessertId", dessertId);
-                cmd.Parameters.AddWithValue("@Score", score);
-                conn.Open();
-                cmd.ExecuteNonQuery();
-            }
+            db.AddReview(customerId, dessertId, score);
+
             MessageBox.Show("Review added successfully!");
         }
-
     }
 }
