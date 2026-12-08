@@ -17,21 +17,18 @@ namespace FinalProject
 
         private void btnSaveDessert_Click(object sender, EventArgs e)
         {
-            string sql = @"INSERT INTO Desserts (Name, Description, Price) VALUES (@Name, @Description, @Price)";
+            try
+            { 
+                Database db = new Database();
 
-            using (SqlConnection conn = new SqlConnection(connectionString))
-            {
-                SqlCommand cmd = new SqlCommand(sql, conn);
+                db.AddDessert(txtDessertName.Text, txtDescription.Text, decimal.Parse(txtPrice.Text));
 
-                cmd.Parameters.AddWithValue("@Name", txtName.Text);
-                cmd.Parameters.AddWithValue("@Description", txtDescription.Text);
-                cmd.Parameters.AddWithValue("@Price", decimal.Parse(txtPrice.Text));
-
-                conn.Open();
-                cmd.ExecuteNonQuery();
+                MessageBox.Show("Dessert added successfully!");
             }
-
-            MessageBox.Show("Dessert added successfully!");
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error occurred while adding dessert: " + ex.Message);
+            }
         }
     }
 }
