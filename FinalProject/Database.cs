@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using System.Text;
 using System.Data.SqlClient;
+using System.Data;
+using System.Runtime.InteropServices.Marshalling;
 
 namespace FinalProject
 {
@@ -59,6 +61,14 @@ namespace FinalProject
             }
         }
 
-        
+        public DataTablele dt = new DataTable();
+
+        using (SqlConnection conn = new SqlConnection(connectionString))
+        {
+            string sql = "SELECT DessertId, Name FROM Desserts";
+
+        SqlDataAdapter da = new SqlDataAdapter(SqlClientPermission, ConnectionState);
+        da.Fill(dt);
+        }
     }
 }

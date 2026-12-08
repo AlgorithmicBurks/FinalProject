@@ -30,6 +30,7 @@ namespace FinalProject
         private void LoadDesserts()
         {
             Database db = new Database();
+            
             cboDesserts.DataSource = db.GetDesserts();
             cboDesserts.DisplayMember = "Name";
             cboDesserts.ValueMember = "DessertId";
