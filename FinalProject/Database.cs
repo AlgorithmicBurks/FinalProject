@@ -61,14 +61,34 @@ namespace FinalProject
             }
         }
 
-        public DataTablele dt = new DataTable();
-
-        using (SqlConnection conn = new SqlConnection(connectionString))
+        public DataTable GetCustomers()
         {
-            string sql = "SELECT DessertId, Name FROM Desserts";
+            DataTable dt = new DataTable();
 
-        SqlDataAdapter da = new SqlDataAdapter(SqlClientPermission, ConnectionState);
-        da.Fill(dt);
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                string sql = "SELECT CustomerId, Name FROM Customers";
+
+                SqlDataAdapter da = new SqlDataAdapter(sql, conn);
+                da.Fill(dt);
+            }
+
+            return dt;
+        }
+
+        public DataTable GetDesserts()
+        {
+            DataTable dt = new DataTable();
+
+            using (SqlConnection conn = new SqlConnection(ConnectionString))
+            {
+                string sql = "SELECT DessertId, Name FROM Desserts";
+
+                SqlDataAdapter da = new SqlDataAdapter(sql, conn);
+                da.Fill(dt);
+            }
+
+            return dt;
         }
     }
 }
