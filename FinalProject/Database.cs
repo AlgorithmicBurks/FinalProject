@@ -15,7 +15,8 @@ namespace FinalProject
         {
             string sql = @"INSERT INTO Desserts (Name, Description, Price) VALUES(@Name, @Description, @Price)";
 
-            using (SqlConnection conn = new SqlConnection(connectionString))
+            using (SqlConnection conn = new SqlConnection(@"Data Source=DESKTOP-IO003BM\\MSSQLSERVER01;Initial Catalog=BonSucre;Integrated Security=True;Connect Timeout=30;Encrypt=True;TrustServerCertificate=True;Application Intent=ReadWrite;Multi Subnet Failover=False;Command Timeout=30";
+))
             {
                 SqlCommand cmd = new SqlCommand(sql, conn);
 
@@ -32,7 +33,8 @@ namespace FinalProject
         {
             string sql = @"INSERT INTO Customers(Name, Email, DateOfBirth) VALUES(@Name, @Email, @DateOfBirth)";
 
-            using (SqlConnection conn = new SqlConnection(connectionString))
+            using (SqlConnection conn = new SqlConnection(@"Data Source=DESKTOP-IO003BM\\MSSQLSERVER01;Initial Catalog=BonSucre;Integrated Security=True;Connect Timeout=30;Encrypt=True;TrustServerCertificate=True;Application Intent=ReadWrite;Multi Subnet Failover=False;Command Timeout=30";
+))
             {
                 SqlCommand cmd = new SqlCommand(sql, conn);
 
@@ -48,7 +50,8 @@ namespace FinalProject
         public void AddReview(int customerId, int dessertId, int score)
         {
             string sql = @"INSERT INTO Reviews (CustomerId, DessertId, Score) VALUES (@CustomerId, @DessertId, @Score)";
-            using (SqlConnection conn = new SqlConnection(connectionString))
+            using (SqlConnection conn = new SqlConnection(@"Data Source=DESKTOP-IO003BM\\MSSQLSERVER01;Initial Catalog=BonSucre;Integrated Security=True;Connect Timeout=30;Encrypt=True;TrustServerCertificate=True;Application Intent=ReadWrite;Multi Subnet Failover=False;Command Timeout=30";
+))
             {
                 SqlCommand cmd = new SqlCommand(sql, conn);
                 
@@ -65,7 +68,8 @@ namespace FinalProject
         {
             DataTable dt = new DataTable();
 
-            using (SqlConnection conn = new SqlConnection(connectionString))
+            using (SqlConnection conn = new SqlConnection(@"Data Source=DESKTOP-IO003BM\\MSSQLSERVER01;Initial Catalog=BonSucre;Integrated Security=True;Connect Timeout=30;Encrypt=True;TrustServerCertificate=True;Application Intent=ReadWrite;Multi Subnet Failover=False;Command Timeout=30";
+))
             {
                 string sql = "SELECT CustomerId, Name FROM Customers";
 
@@ -80,7 +84,8 @@ namespace FinalProject
         {
             DataTable dt = new DataTable();
 
-            using (SqlConnection conn = new SqlConnection(ConnectionString))
+            using (SqlConnection conn = new SqlConnection(@"Data Source=DESKTOP-IO003BM\\MSSQLSERVER01;Initial Catalog=BonSucre;Integrated Security=True;Connect Timeout=30;Encrypt=True;TrustServerCertificate=True;Application Intent=ReadWrite;Multi Subnet Failover=False;Command Timeout=30";
+))
             {
                 string sql = "SELECT DessertId, Name FROM Desserts";
 
