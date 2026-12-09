@@ -49,6 +49,7 @@
             btnAddReview.TabIndex = 0;
             btnAddReview.Text = "Add Review";
             btnAddReview.UseVisualStyleBackColor = true;
+            btnAddReview.Click += btnAddReview_Click_1;
             // 
             // grpBxAddReview
             // 

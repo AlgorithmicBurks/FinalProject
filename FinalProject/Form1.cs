@@ -56,9 +56,10 @@ namespace FinalProject
            Database db = new Database();
 
            db.AddReview(
-               Convert.ToInt32(cboCustomers.SelectedValue), 
-               Convert.ToInt32(cboDesserts.SelectedValue), 
-               Convert.ToInt32(txtBxReviewScore.Text));
+               Convert.ToInt32(cboCustomers.SelectedValue),
+               Convert.ToInt32(cboDesserts.SelectedValue),
+               Convert.ToInt32(txtBxReviewScore.Text),
+               DateTime.Today);
             MessageBox.Show("Review added successfully!");
         }
 
@@ -86,7 +87,7 @@ namespace FinalProject
             int dessertId = Convert.ToInt32(cboDesserts.SelectedValue);
             int score = Convert.ToInt32(txtBxReviewScore.Text);
 
-            db.AddReview(customerId, dessertId, score);
+            db.AddReview(customerId, dessertId, score, DateTime.Today);
 
             MessageBox.Show("Review added successfully!");
         }
