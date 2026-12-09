@@ -2,6 +2,7 @@ using System.Configuration;
 using System.Data.SqlTypes;
 using System.Runtime.InteropServices.Marshalling;
 using System.Data;
+using Microsoft.Data.SqlClient;
 
 namespace FinalProject
 {
@@ -27,9 +28,8 @@ namespace FinalProject
         /// </summary>
         private void LoadCustomers()
         {
-            Database db = new Database();
-
-            cboCustomers.DataSource = db.GetCustomers();
+            CustomersDB customerDB = new CustomerDB();
+            cboCustomers.DataSource = customerDB.GetCustomers();
             cboCustomers.DisplayMember = "Name";
             cboCustomers.ValueMember = "CustomerId";
         }
@@ -39,9 +39,9 @@ namespace FinalProject
         /// </summary>
         private void LoadDesserts()
         {
-            Database db = new Database();
-            
-            cboDesserts.DataSource = db.GetDesserts();
+            DessertsDB dessertDB = new DessertsDB();
+
+            cboDesserts.DataSource = dessertDB.GetDesserts();
             cboDesserts.DisplayMember = "Name";
             cboDesserts.ValueMember = "DessertId";
         }
@@ -53,9 +53,9 @@ namespace FinalProject
         /// <param name="e">The event data associated with the click.</param>
         private void btnAddCustomer_Click(object sender, EventArgs e)
         {
-           Database db = new Database();
+           ReviewsDB reviewsDB = new ReviewsDB();
 
-           db.AddReview(
+           reviewsDB.AddReview(
                Convert.ToInt32(cboCustomers.SelectedValue),
                Convert.ToInt32(cboDesserts.SelectedValue),
                Convert.ToInt32(txtBxReviewScore.Text),
